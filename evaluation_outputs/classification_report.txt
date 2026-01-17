@@ -1,0 +1,14 @@
+Model: BiLSTM+Attn_lr0.001_wd0.0005_dr0.35_bs32
+------------------------------
+              precision    recall  f1-score   support
+
+     sadness       0.97      0.95      0.96       700
+         joy       0.95      0.91      0.93       804
+        love       0.77      0.86      0.81       196
+       anger       0.93      0.94      0.93       324
+        fear       0.89      0.88      0.88       290
+    surprise       0.71      0.90      0.79        86
+
+    accuracy                           0.92      2400
+   macro avg       0.87      0.91      0.89      2400
+weighted avg       0.92      0.92      0.92      2400

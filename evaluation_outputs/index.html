@@ -1,0 +1,396 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Emotion Classification Experiment Results</title>
+        <style>
+            body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 2rem; background-color: #f5f7fa; color: #333; }
+            h1, h2, h3 { color: #2c3e50; }
+            .container { max-width: 1400px; margin: 0 auto; }
+            .card { background: white; padding: 1.5rem; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 2rem; }
+            .best-card { border: 2px solid #27ae60; background: #f9fff9; }
+            .metrics-table { width: 100%; border-collapse: collapse; margin-bottom: 1rem; }
+            .metrics-table th, .metrics-table td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+            .metrics-table th { background-color: #f8f9fa; font-weight: 600; color: #555; }
+            .metrics-table tr:hover { background-color: #f1f1f1; }
+            .best-row { background-color: #e8f5e9; font-weight: bold; border-left: 5px solid #27ae60; }
+            .plots-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 1.5rem; }
+            .plot-item { background: white; border-radius: 8px; overflow: hidden; border: 1px solid #eee; }
+            .plot-item img { width: 100%; height: auto; display: block; }
+            .plot-item h4 { margin: 0; padding: 10px; background: #eee; font-size: 0.9rem; text-align: center; }
+            .no-data { padding: 2rem; text-align: center; color: #999; background: #fafafa; height: 100%; display: flex; align-items: center; justify-content: center; flex-direction: column; }
+            pre { background: #2d2d2d; color: #f8f8f2; padding: 1rem; border-radius: 5px; overflow-x: auto; font-family: 'Consolas', monospace; font-size: 0.85rem; }
+            .badge { display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: bold; color: white; background: #7f8c8d; }
+            .badge-best { background: #27ae60; }
+            .section-header { display: flex; align-items: center; gap: 1rem; margin-top: 3rem; margin-bottom: 1rem; border-bottom: 1px solid #ddd; padding-bottom: 0.5rem; }
+            .section-header h2 { margin: 0; }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h1>🧪 Experiment Results Dashboard</h1>
+            
+            <div class="card">
+                <h2>🏆 Comparison Summary</h2>
+                <table class="metrics-table">
+                    <thead>
+                        <tr>
+                            <th>Model</th>
+                            <th>Val Loss</th>
+                            <th>Val F1</th>
+                            <th>Val Acc</th>
+                            <th>Detailed Config</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+    
+                        <tr >
+                            <td>CNN</td>
+                            <td>0.6652</td>
+                            <td>0.8479</td>
+                            <td>0.8892</td>
+                            <td style="font-size:0.8rem; color:#666;">CNN_lr0.001_wd0.0001_dr0.35_bs32</td>
+                        </tr>
+        
+                        <tr >
+                            <td>BiLSTM+CNN</td>
+                            <td>0.6194</td>
+                            <td>0.8925</td>
+                            <td>0.9242</td>
+                            <td style="font-size:0.8rem; color:#666;">BiLSTM+CNN_lr0.001_wd0.0001_dr0.35_bs32</td>
+                        </tr>
+        
+                        <tr >
+                            <td>CNN+Attn</td>
+                            <td>0.6498</td>
+                            <td>0.8664</td>
+                            <td>0.8954</td>
+                            <td style="font-size:0.8rem; color:#666;">CNN+Attn_lr0.001_wd0.0005_dr0.2_bs64</td>
+                        </tr>
+        
+                        <tr >
+                            <td>TransformerEnc</td>
+                            <td>0.7919</td>
+                            <td>0.8577</td>
+                            <td>0.8858</td>
+                            <td style="font-size:0.8rem; color:#666;">TransformerEnc_lr0.001_wd0.0005_dr0.2_bs32</td>
+                        </tr>
+        
+                        <tr class='best-row'>
+                            <td><span class='badge badge-best'>BEST</span> Attn</td>
+                            <td>0.6137</td>
+                            <td>0.8578</td>
+                            <td>0.8833</td>
+                            <td style="font-size:0.8rem; color:#666;">Attn_lr0.001_wd0.0001_dr0.35_bs32</td>
+                        </tr>
+        
+                        <tr >
+                            <td>BiLSTM+Attn</td>
+                            <td>0.5632</td>
+                            <td>0.8985</td>
+                            <td>0.9233</td>
+                            <td style="font-size:0.8rem; color:#666;">BiLSTM+Attn_lr0.001_wd0.0005_dr0.35_bs32</td>
+                        </tr>
+        
+                        <tr >
+                            <td>TF-IDF+LogReg</td>
+                            <td>0.4294</td>
+                            <td>0.8418</td>
+                            <td>0.8783</td>
+                            <td style="font-size:0.8rem; color:#666;">TF-IDF+LogReg</td>
+                        </tr>
+        
+                    </tbody>
+                </table>
+            </div>
+    
+            <div class="best-card">
+                <h2>🏆 Best Overall Model: Attn <small style="font-weight:normal; font-size:0.6em; color:#777;">(Attn_lr0.001_wd0.0001_dr0.35_bs32)</small></h2>
+                
+                <div class="plots-grid">
+                    <div class="plot-item">
+                        <h4>Confusion Matrix</h4>
+                        <img src="best_model_confusion_matrix.png" loading="lazy">
+                    </div>
+                    <div class="plot-item">
+                        <h4>ROC Curves</h4>
+                        <img src="best_model_roc.png" loading="lazy">
+                    </div>
+                    <div class="plot-item">
+                        <h4>Loss Curves</h4>
+                        <img src="best_model_loss.png" loading="lazy">
+                    </div>
+                    <div class="plot-item">
+                        <h4>Accuracy Curves</h4>
+                        <img src="best_model_accuracy.png" loading="lazy">
+                    </div>
+                </div>
+                
+                <div style="margin-top: 1.5rem;">
+                    <h3>Classification Report</h3>
+                    <pre>              precision    recall  f1-score   support
+
+     sadness       0.96      0.90      0.93       700
+         joy       0.94      0.85      0.90       804
+        love       0.69      0.94      0.80       196
+       anger       0.86      0.90      0.88       324
+        fear       0.85      0.83      0.84       290
+    surprise       0.67      0.99      0.80        86
+
+    accuracy                           0.88      2400
+   macro avg       0.83      0.90      0.86      2400
+weighted avg       0.90      0.88      0.89      2400
+</pre>
+                </div>
+            </div>
+        
+    <div class="section-header">
+        <h2>📚 Other Architectures</h2>
+    </div>
+    
+            <div class="card">
+                <h2>CNN <small style="font-weight:normal; font-size:0.6em; color:#777;">(CNN_lr0.001_wd0.0001_dr0.35_bs32)</small></h2>
+                
+                <div class="plots-grid">
+                    <div class="plot-item">
+                        <h4>Confusion Matrix</h4>
+                        <img src="cm_CNN_lr0p001_wd0p0001_dr0p35_bs32.png" loading="lazy">
+                    </div>
+                    <div class="plot-item">
+                        <h4>ROC Curves</h4>
+                        <img src="roc_CNN_lr0p001_wd0p0001_dr0p35_bs32.png" loading="lazy">
+                    </div>
+                    <div class="plot-item">
+                        <h4>Loss Curves</h4>
+                        <img src="loss_CNN_lr0p001_wd0p0001_dr0p35_bs32.png" loading="lazy">
+                    </div>
+                    <div class="plot-item">
+                        <h4>Accuracy Curves</h4>
+                        <img src="acc_CNN_lr0p001_wd0p0001_dr0p35_bs32.png" loading="lazy">
+                    </div>
+                </div>
+                
+                <div style="margin-top: 1.5rem;">
+                    <h3>Classification Report</h3>
+                    <pre>              precision    recall  f1-score   support
+
+     sadness       0.97      0.93      0.95       700
+         joy       0.95      0.87      0.91       804
+        love       0.69      0.87      0.77       196
+       anger       0.91      0.92      0.92       324
+        fear       0.86      0.87      0.86       290
+    surprise       0.61      0.88      0.72        86
+
+    accuracy                           0.89      2400
+   macro avg       0.83      0.89      0.85      2400
+weighted avg       0.91      0.89      0.90      2400
+</pre>
+                </div>
+            </div>
+        
+            <div class="card">
+                <h2>BiLSTM+CNN <small style="font-weight:normal; font-size:0.6em; color:#777;">(BiLSTM+CNN_lr0.001_wd0.0001_dr0.35_bs32)</small></h2>
+                
+                <div class="plots-grid">
+                    <div class="plot-item">
+                        <h4>Confusion Matrix</h4>
+                        <img src="cm_BiLSTM+CNN_lr0p001_wd0p0001_dr0p35_bs32.png" loading="lazy">
+                    </div>
+                    <div class="plot-item">
+                        <h4>ROC Curves</h4>
+                        <img src="roc_BiLSTM+CNN_lr0p001_wd0p0001_dr0p35_bs32.png" loading="lazy">
+                    </div>
+                    <div class="plot-item">
+                        <h4>Loss Curves</h4>
+                        <img src="loss_BiLSTM+CNN_lr0p001_wd0p0001_dr0p35_bs32.png" loading="lazy">
+                    </div>
+                    <div class="plot-item">
+                        <h4>Accuracy Curves</h4>
+                        <img src="acc_BiLSTM+CNN_lr0p001_wd0p0001_dr0p35_bs32.png" loading="lazy">
+                    </div>
+                </div>
+                
+                <div style="margin-top: 1.5rem;">
+                    <h3>Classification Report</h3>
+                    <pre>              precision    recall  f1-score   support
+
+     sadness       0.97      0.95      0.96       700
+         joy       0.95      0.93      0.94       804
+        love       0.78      0.88      0.83       196
+       anger       0.93      0.94      0.93       324
+        fear       0.89      0.87      0.88       290
+    surprise       0.70      0.84      0.76        86
+
+    accuracy                           0.92      2400
+   macro avg       0.87      0.90      0.88      2400
+weighted avg       0.92      0.92      0.92      2400
+</pre>
+                </div>
+            </div>
+        
+            <div class="card">
+                <h2>CNN+Attn <small style="font-weight:normal; font-size:0.6em; color:#777;">(CNN+Attn_lr0.001_wd0.0005_dr0.2_bs64)</small></h2>
+                
+                <div class="plots-grid">
+                    <div class="plot-item">
+                        <h4>Confusion Matrix</h4>
+                        <img src="cm_CNN+Attn_lr0p001_wd0p0005_dr0p2_bs64.png" loading="lazy">
+                    </div>
+                    <div class="plot-item">
+                        <h4>ROC Curves</h4>
+                        <img src="roc_CNN+Attn_lr0p001_wd0p0005_dr0p2_bs64.png" loading="lazy">
+                    </div>
+                    <div class="plot-item">
+                        <h4>Loss Curves</h4>
+                        <img src="loss_CNN+Attn_lr0p001_wd0p0005_dr0p2_bs64.png" loading="lazy">
+                    </div>
+                    <div class="plot-item">
+                        <h4>Accuracy Curves</h4>
+                        <img src="acc_CNN+Attn_lr0p001_wd0p0005_dr0p2_bs64.png" loading="lazy">
+                    </div>
+                </div>
+                
+                <div style="margin-top: 1.5rem;">
+                    <h3>Classification Report</h3>
+                    <pre>              precision    recall  f1-score   support
+
+     sadness       0.96      0.92      0.94       700
+         joy       0.94      0.87      0.90       804
+        love       0.72      0.87      0.79       196
+       anger       0.87      0.90      0.88       324
+        fear       0.83      0.83      0.83       290
+    surprise       0.62      0.91      0.74        86
+
+    accuracy                           0.88      2400
+   macro avg       0.82      0.88      0.85      2400
+weighted avg       0.89      0.88      0.89      2400
+</pre>
+                </div>
+            </div>
+        
+            <div class="card">
+                <h2>TransformerEnc <small style="font-weight:normal; font-size:0.6em; color:#777;">(TransformerEnc_lr0.001_wd0.0005_dr0.2_bs32)</small></h2>
+                
+                <div class="plots-grid">
+                    <div class="plot-item">
+                        <h4>Confusion Matrix</h4>
+                        <img src="cm_TransformerEnc_lr0p001_wd0p0005_dr0p2_bs32.png" loading="lazy">
+                    </div>
+                    <div class="plot-item">
+                        <h4>ROC Curves</h4>
+                        <img src="roc_TransformerEnc_lr0p001_wd0p0005_dr0p2_bs32.png" loading="lazy">
+                    </div>
+                    <div class="plot-item">
+                        <h4>Loss Curves</h4>
+                        <img src="loss_TransformerEnc_lr0p001_wd0p0005_dr0p2_bs32.png" loading="lazy">
+                    </div>
+                    <div class="plot-item">
+                        <h4>Accuracy Curves</h4>
+                        <img src="acc_TransformerEnc_lr0p001_wd0p0005_dr0p2_bs32.png" loading="lazy">
+                    </div>
+                </div>
+                
+                <div style="margin-top: 1.5rem;">
+                    <h3>Classification Report</h3>
+                    <pre>              precision    recall  f1-score   support
+
+     sadness       0.93      0.91      0.92       700
+         joy       0.91      0.89      0.90       804
+        love       0.75      0.86      0.80       196
+       anger       0.89      0.87      0.88       324
+        fear       0.83      0.84      0.84       290
+    surprise       0.78      0.80      0.79        86
+
+    accuracy                           0.88      2400
+   macro avg       0.85      0.86      0.86      2400
+weighted avg       0.88      0.88      0.88      2400
+</pre>
+                </div>
+            </div>
+        
+            <div class="card">
+                <h2>BiLSTM+Attn <small style="font-weight:normal; font-size:0.6em; color:#777;">(BiLSTM+Attn_lr0.001_wd0.0005_dr0.35_bs32)</small></h2>
+                
+                <div class="plots-grid">
+                    <div class="plot-item">
+                        <h4>Confusion Matrix</h4>
+                        <img src="cm_BiLSTM+Attn_lr0p001_wd0p0005_dr0p35_bs32.png" loading="lazy">
+                    </div>
+                    <div class="plot-item">
+                        <h4>ROC Curves</h4>
+                        <img src="roc_BiLSTM+Attn_lr0p001_wd0p0005_dr0p35_bs32.png" loading="lazy">
+                    </div>
+                    <div class="plot-item">
+                        <h4>Loss Curves</h4>
+                        <img src="loss_BiLSTM+Attn_lr0p001_wd0p0005_dr0p35_bs32.png" loading="lazy">
+                    </div>
+                    <div class="plot-item">
+                        <h4>Accuracy Curves</h4>
+                        <img src="acc_BiLSTM+Attn_lr0p001_wd0p0005_dr0p35_bs32.png" loading="lazy">
+                    </div>
+                </div>
+                
+                <div style="margin-top: 1.5rem;">
+                    <h3>Classification Report</h3>
+                    <pre>              precision    recall  f1-score   support
+
+     sadness       0.97      0.95      0.96       700
+         joy       0.95      0.91      0.93       804
+        love       0.77      0.86      0.81       196
+       anger       0.93      0.94      0.93       324
+        fear       0.89      0.88      0.88       290
+    surprise       0.71      0.90      0.79        86
+
+    accuracy                           0.92      2400
+   macro avg       0.87      0.91      0.89      2400
+weighted avg       0.92      0.92      0.92      2400
+</pre>
+                </div>
+            </div>
+        
+            <div class="card">
+                <h2>TF-IDF+LogReg <small style="font-weight:normal; font-size:0.6em; color:#777;">(TF-IDF+LogReg)</small></h2>
+                
+                <div class="plots-grid">
+                    <div class="plot-item">
+                        <h4>Confusion Matrix</h4>
+                        <img src="cm_TF-IDF+LogReg.png" loading="lazy">
+                    </div>
+                    <div class="plot-item">
+                        <h4>ROC Curves</h4>
+                        <img src="roc_TF-IDF+LogReg.png" loading="lazy">
+                    </div>
+                    <div class="plot-item">
+                        <h4>Loss Curves</h4>
+                        <img src="loss_TF-IDF+LogReg.png" loading="lazy">
+                    </div>
+                    <div class="plot-item">
+                        <h4>Accuracy Curves</h4>
+                        <img src="acc_TF-IDF+LogReg.png" loading="lazy">
+                    </div>
+                </div>
+                
+                <div style="margin-top: 1.5rem;">
+                    <h3>Classification Report</h3>
+                    <pre>              precision    recall  f1-score   support
+
+     sadness       0.92      0.93      0.93       700
+         joy       0.87      0.93      0.90       804
+        love       0.79      0.75      0.77       196
+       anger       0.88      0.87      0.87       324
+        fear       0.85      0.77      0.81       290
+    surprise       0.80      0.64      0.71        86
+
+    accuracy                           0.88      2400
+   macro avg       0.85      0.81      0.83      2400
+weighted avg       0.88      0.88      0.88      2400
+</pre>
+                </div>
+            </div>
+        
+        </div>
+    </body>
+    </html>
+    

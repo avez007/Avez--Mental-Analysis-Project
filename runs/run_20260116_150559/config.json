@@ -1,0 +1,32 @@
+{
+  "DATA_PATH": "training.csv",
+  "TEXT_COL": "text",
+  "LABEL_COL": "label",
+  "NUM_CLASSES": 6,
+  "TEST_SIZE": 0.15,
+  "VAL_SIZE": 0.15,
+  "SEED": 42,
+  "MAX_LEN": 100,
+  "MIN_FREQ": 2,
+  "EPOCHS": 25,
+  "GRAD_CLIP": 1.0,
+  "LABEL_SMOOTHING": 0.05,
+  "LR_GRID": [
+    0.0003,
+    0.001
+  ],
+  "WD_GRID": [
+    0.0001,
+    0.0005
+  ],
+  "DROPOUT_GRID": [
+    0.2,
+    0.35
+  ],
+  "BATCH_GRID": [
+    32,
+    64
+  ],
+  "RUNS_DIR": "runs",
+  "FIG_DPI": 220
+}

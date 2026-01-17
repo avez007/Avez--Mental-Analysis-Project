@@ -1,0 +1,98 @@
+﻿Ô£à Device: cuda
+ÔÅ│ Loading data...
+ÔÅ│ Building vocabulary...
+Ô£à Vocab size: 6034
+Ô£à Class weights: [0.5715452  0.49724737 2.0445418  1.235385   1.3765979  4.6666665 ]
+­ƒöÄ Starting Grid Search (1 trials per model)...
+ÔÜÖ´©Å [COMPUTE] Running tfidf_baseline (Key: 7a5e74a06c812e0892932a8bb04f47d0)...
+
+=== Tuning TF-IDF LogReg ===
+Fitting 3 folds for each of 72 candidates, totalling 216 fits
+Ô£à Best TF-IDF params: {'clf__C': 4.0, 'tfidf__max_features': 20000, 'tfidf__min_df': 5, 'tfidf__ngram_range': (1, 1)}
+Ô£à Best CV Score: -0.5078
+Ô£à TF-IDF Vocab Size: 2736
+­ƒÆ¥ [CACHE] Saved tfidf_baseline to cache\tfidf_baseline_7a5e74a06c812e0892932a8bb04f47d0.pkl
+
+=== Tuning CNN ===
+ÔÜÖ´©Å [COMPUTE] Running fit_model_25epochs (Key: c9d65bad5677007a3172352537d7191d)...
+­ƒÜÇ Training CNN_lr0.001_wd0.0001_dr0.3_bs64 on cuda...
+­ƒÆ¥ [CACHE] Saved fit_model_25epochs to cache\fit_model_25epochs_c9d65bad5677007a3172352537d7191d.pkl
+­ƒÅå Best CNN: val_loss=1.5847, f1=0.2981
+
+=== Tuning BiLSTM+Attn ===
+ÔÜÖ´©Å [COMPUTE] Running fit_model_25epochs (Key: 53cb535937c30ac3c9fcec870ccbf6d2)...
+­ƒÜÇ Training BiLSTM+Attn_lr0.001_wd0.0001_dr0.3_bs64 on cuda...
+­ƒÆ¥ [CACHE] Saved fit_model_25epochs to cache\fit_model_25epochs_53cb535937c30ac3c9fcec870ccbf6d2.pkl
+­ƒÅå Best BiLSTM+Attn: val_loss=1.1903, f1=0.5867
+
+=== Tuning TransformerEnc ===
+ÔÜÖ´©Å [COMPUTE] Running fit_model_25epochs (Key: 2b5776c39d18d0b2ab413594af025d21)...
+­ƒÜÇ Training TransformerEnc_lr0.001_wd0.0001_dr0.3_bs64 on cuda...
+.venv\Scripts\python.exe : 
+C:\my-project\.venv\Lib\sit
+e-packages\torch\nn\modules
+\transformer.py:505: 
+UserWarning: The PyTorch 
+API of nested tensors is 
+in prototype stage and 
+will change in the near 
+future. We recommend 
+specifying 
+layout=torch.jagged when 
+constructing a nested 
+tensor, as this layout 
+receives active 
+development, has better 
+operator coverage, and 
+works with torch.compile. 
+(Triggered internally at C:
+\actions-runner\_work\pytor
+ch\pytorch\pytorch\aten\src
+\ATen\NestedTensorImpl.cpp:
+182.)
+At line:1 char:32
++ ... NIOENCODING='utf-8'; 
+.venv\Scripts\python.exe 
+-u main.py 2>&1 | Out-F ...
++                          
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~
+    + CategoryInfo         
+     : NotSpecified: (C:\  
+  my-project\....rImpl.c   
+ pp:182.):String) [], R    
+emoteException
+    + FullyQualifiedErrorI 
+   d : NativeCommandError
+ 
+  output = torch._nested_te
+nsor_from_mask(
+­ƒÆ¥ [CACHE] Saved fit_model_25epochs to cache\fit_model_25epochs_2b5776c39d18d0b2ab413594af025d21.pkl
+­ƒÅå Best TransformerEnc: val_loss=1.5772, f1=0.3625
+
+=== Tuning Attn ===
+ÔÜÖ´©Å [COMPUTE] Running fit_model_25epochs (Key: d413bd2abab09bd74e1a5f9f3fda4dbb)...
+­ƒÜÇ Training Attn_lr0.001_wd0.0001_dr0.3_bs64 on cuda...
+­ƒÆ¥ [CACHE] Saved fit_model_25epochs to cache\fit_model_25epochs_d413bd2abab09bd74e1a5f9f3fda4dbb.pkl
+­ƒÅå Best Attn: val_loss=1.8004, f1=0.2356
+
+=== Tuning BiLSTM+CNN ===
+ÔÜÖ´©Å [COMPUTE] Running fit_model_25epochs (Key: 89e7f15a3ea52df204e27fe3cb6dc47e)...
+­ƒÜÇ Training BiLSTM+CNN_lr0.001_wd0.0001_dr0.3_bs64 on cuda...
+­ƒÆ¥ [CACHE] Saved fit_model_25epochs to cache\fit_model_25epochs_89e7f15a3ea52df204e27fe3cb6dc47e.pkl
+­ƒÅå Best BiLSTM+CNN: val_loss=1.0530, f1=0.6340
+
+=== Tuning CNN+Attn ===
+ÔÜÖ´©Å [COMPUTE] Running fit_model_25epochs (Key: 732c7a378241cbb8b5073d354db3e922)...
+­ƒÜÇ Training CNN+Attn_lr0.001_wd0.0001_dr0.3_bs64 on cuda...
+­ƒÆ¥ [CACHE] Saved fit_model_25epochs to cache\fit_model_25epochs_732c7a378241cbb8b5073d354db3e922.pkl
+­ƒÅå Best CNN+Attn: val_loss=1.4245, f1=0.4193
+Ô£à Saved tuning results.
+
+­ƒÅå­ƒÅå OVERALL BEST MODEL: TF-IDF+LogReg
+­ƒôè Generating figures for best model...
+Ô£à Saved figure: runs\figures\loss_TF-IDF+LogReg.png
+Ô£à Saved figure: runs\figures\acc_TF-IDF+LogReg.png
+Ô£à Saved figure: runs\figures\cm_TF-IDF+LogReg.png
+Ô£à Saved figure: runs\figures\roc_TF-IDF+LogReg.png
+==== Finished ====
